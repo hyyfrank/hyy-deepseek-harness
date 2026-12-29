@@ -83,9 +83,9 @@
 
 | 用例 / 已有测试引用 | 结果 | 实际观察与证据 | 问题或复验事项 |
 | --- | --- | --- | --- |
-| TC-01（侧栏入口与主面板） | 待人工点验 | 插件已注册 `sidebar.panellist` + `main` 且 `tsc -b` / `tsdown` 通过 | 重启 `pnpm dsh web` 后人工点击验证 |
+| TC-01（侧栏入口与主面板） | 通过 | `pnpm dsh web` 人工点验通过：左侧栏入口、双栏视图与 `999-sdd-workbench` 展示正常 | — |
 | TC-02（ROADMAP 解析与导航） | 通过 | `parser.spec.ts` + `panel.client.spec.tsx`（5 列/4 列/异常行/搜索筛选全绿） | — |
-| TC-03（文档切换与安全渲染） | 通过 | `panel.client.spec.tsx`（切换 `PRD.md`、`<script>` 纯文本输出全绿） | — |
+| TC-03（文档切换与安全渲染） | 通过 | `panel.client.spec.tsx`（16/16 全绿，含 Mermaid 渲染/降级/XSS 过滤）+ `pnpm dsh web` 人工确认流程图显示正常 | — |
 | TC-04（阶段进度与验收摘要） | 通过 | `parser.spec.ts`（`computeStageProgress`、`parseAcceptanceSummary` 全绿） | — |
 | TC-05（复制下一阶段 Prompt） | 通过 | `parser.spec.ts` + `panel.client.spec.tsx`（剪贴板写入含 `my-create-design`） | — |
 | TC-06（空态与异常容错） | 通过 | `panel.client.spec.tsx`（无 Session、无 `mai-specs/`、扫描报错+重试全绿） | — |

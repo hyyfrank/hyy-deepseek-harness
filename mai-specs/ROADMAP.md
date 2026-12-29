@@ -9,9 +9,9 @@
 
 | 需求 | 标题 | 规格 | 优先级 | 说明 |
 |---|---|---|---|---|
-| 999 | [SDD 工作台插件](999-sdd-workbench/BRIEF.md) | standard | P1 | 自动化验证已通过（tsc / 14 tests / tsdown），待 `pnpm dsh web` 人工点验后归档 |
 
 ## 已完成
 
 | 需求 | 标题 | 规格 | 优先级 | 说明 |
 |---|---|---|---|---|
+| 999 | [SDD 工作台插件](999-sdd-workbench/BRIEF.md) | standard | P1 | 已完成设计、评审、实现、自动化验证（tsc / 16 tests / tsdown）及 `pnpm dsh web` 人工点验（含 Mermaid 流程图渲染） |

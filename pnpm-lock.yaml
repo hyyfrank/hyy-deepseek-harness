@@ -13056,6 +13056,10 @@ importers:
         version: 19.3.1(react@19.3.1)
 
   packages/experimental/client-ui-sdd-workbench:
+    dependencies:
+      mermaid:
+        specifier: 11.17.2
+        version: 11.17.2
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
