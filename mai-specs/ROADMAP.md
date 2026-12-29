@@ -9,6 +9,7 @@
 
 | 需求 | 标题 | 规格 | 优先级 | 说明 |
 |---|---|---|---|---|
+| 999 | [SDD 工作台插件](999-sdd-workbench/BRIEF.md) | standard | P1 | 自动化验证已通过（tsc / 14 tests / tsdown），待 `pnpm dsh web` 人工点验后归档 |
 
 ## 已完成
 

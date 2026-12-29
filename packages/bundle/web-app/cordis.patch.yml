@@ -528,6 +528,10 @@
     - id: ui-schedule
       name: '@deepseek-ai/dsh-client-ui-schedule'
 
+    # Experimental SDD workbench: browse mai-specs/ Features, docs, and stage summaries.
+    - id: ui-sdd-workbench
+      name: '@deepseek-ai/dsh-experimental-client-ui-sdd-workbench'
+
     # Session panel: the header toggle and the floating panel over the main
     # Conversation body, with the Environment section other plugins extend.
     - id: ui-session-panel
