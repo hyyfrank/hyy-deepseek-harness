@@ -1,0 +1,14 @@
+{
+  "$schema": "dsh-we/fontset@1",
+  "id": "default",
+  "name": "默认",
+  "values": {
+    "themeColors": {},
+    "themeDarkSeparate": false,
+    "themeSize": {},
+    "themeWeight": {},
+    "themeFamily": {},
+    "globalFamily": "",
+    "componentFonts": {}
+  }
+}

@@ -76,15 +76,11 @@ extension AXWorker {
                                                 afterPID: final.pid, afterWindow: final.windowID)
         }
         let animation = await ApplicationCatalog.animationDuration
-        var activeRestoration: WindowRestoration?
-        func restoration() throws -> WindowRestoration {
-            if let activeRestoration { return activeRestoration }
+        func makeRestoration(using access: AXAccess) throws -> WindowRestoration {
             guard let pid = initial.pid else { throw unavailable("Cannot identify the application to return focus to.") }
-            let created = try WindowRestoration(owner: owner, access: access, previousPID: pid, previousWindow: initial.windowID,
+            return try WindowRestoration(owner: owner, access: access, previousPID: pid, previousWindow: initial.windowID,
                 cancellation: cancellation, sessionState: sessionState, animation: animation, deadline: deadline,
                 shelf: shelf, appScoped: requested == nil)
-            activeRestoration = created
-            return created
         }
         /// What the selected window needs before it is shown; resolving it changes nothing on the desktop.
         enum Step {
@@ -92,10 +88,13 @@ extension AXWorker {
             case restore(ShowTarget, WindowRestoration)
             case expand(UInt32, WindowServerStripDesktop, FocusTarget)
         }
-        func select() throws -> Step {
+        func select(using access: AXAccess, restoration: inout WindowRestoration?) throws -> Step {
             switch try access.selectWindowForShow(requested, owner: owner, shelf: shelf) {
             case .visible(let shown): return .shown(shown)
-            case .needs(let target): return .restore(target, try restoration())
+            case .needs(let target):
+                let active = try restoration ?? makeRestoration(using: access)
+                restoration = active
+                return .restore(target, active)
             case .expandElsewhere(let id):
                 guard let previousPID = initial.pid, let previousWindow = try access.focusedWindowID(previousPID) else {
                     throw elsewhere("Window \(id) is in the Stage Manager strip on another Space, and no focused window can take the focus back.")
@@ -105,11 +104,18 @@ extension AXWorker {
             }
         }
         let hidden = try hiddenWindowIDsForShow(requested, owner: owner, access: access)
-        let selected = hidden == nil ? try select() : nil
+        var initialRestoration: WindowRestoration?
+        let selected = hidden == nil ? try select(using: access, restoration: &initialRestoration) : nil
         return {
-            if let hidden { try await restoration().unhide(windowIDs: hidden, on: self) }
+            var activeRestoration: WindowRestoration?
+            let currentAccess = self.ax()
+            if let hidden {
+                let active = try makeRestoration(using: currentAccess)
+                activeRestoration = active
+                try await active.unhide(windowIDs: hidden, on: self)
+            }
             let unhidden = hidden != nil
-            switch try selected ?? select() {
+            switch try selected ?? select(using: currentAccess, restoration: &activeRestoration) {
             case .shown(let shown): return result(shown, dispatched: unhidden, changed: foregroundChange())
             case .restore(let target, let restoration):
                 let shown = try await restoration.run(target, on: self, initial: initial)

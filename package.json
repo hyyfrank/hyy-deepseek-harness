@@ -19,6 +19,7 @@
     "website"
   ],
   "scripts": {
+    "init": "node scripts/init-wallpaper-assets.mjs",
     "review": "node scripts/review-workbench/src/cli.ts",
     "prepare:primary-runtime": "tsx scripts/primary-runtime/prepare.ts",
     "build": "tsx scripts/build.ts --stage-dsh-docs",

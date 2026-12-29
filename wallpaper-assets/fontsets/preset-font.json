@@ -1,0 +1,27 @@
+{
+  "$schema": "dsh-we/fontset@1",
+  "id": "preset-font",
+  "name": "默认",
+  "values": {
+    "themeColors": {
+      "secondary": {
+        "light": "#33456b",
+        "dark": "#fafafa"
+      },
+      "tertiary": {
+        "light": "#405273",
+        "dark": "#75e6f5"
+      },
+      "caption": {
+        "light": "#526789",
+        "dark": "#2de8eb"
+      }
+    },
+    "themeDarkSeparate": false,
+    "themeSize": {},
+    "themeWeight": {},
+    "themeFamily": {},
+    "globalFamily": "",
+    "componentFonts": {}
+  }
+}

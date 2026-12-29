@@ -40,6 +40,25 @@ pnpm dsh web
 
 `pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
 
+### Sync default plugins and wallpaper assets
+
+This repository includes `dshmarket` and `dsh-plugin-wallpaper-engine` in the default `web` profile template and keeps wallpaper assets and default settings in `wallpaper-assets/`. After pulling on another machine, run:
+
+```sh
+git pull
+pnpm install
+pnpm run init
+pnpm run build
+```
+
+`pnpm run init` copies `uploads`, `mascot`, `fontsets`, and `config.json` from `wallpaper-assets/` into `~/.dsh-wallpaper-engine/` (excluding `secret`, caches, and thumbnails).
+
+If that machine has already launched `dsh web` before (an existing `~/.dsh/profiles/web/package.json`), the updated template will not overwrite it automatically; either remove the old file to reinitialize it or run once:
+
+```sh
+pnpm dsh plugin --profile web add dshmarket@^1.89.1 dsh-plugin-wallpaper-engine@1.5.6
+```
+
 ## Community and support
 
 - Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).

@@ -123,7 +123,7 @@ actor AXWorker {
         generation += 1
         return "\(namespace):\(kind):\(generation)"
     }
-    private func ax() -> AXAccess {
+    func ax() -> AXAccess {
         if let access { return access }
         let created = AXAccess(timeout: axTimeout, cancellation: cancellation)
         access = created
@@ -499,13 +499,19 @@ actor AXWorker {
             if method == "typeText" {
                 let text = try params.string("text")
                 let input = try keyboard.resolveText(text, to: recipient.pid)
+                let focus = keyFocus
                 return ResolvedOperation {
                     let changes = keyboardActivity != nil && !text.isEmpty ? TextFocusChanges(pid: recipient.pid) : nil
                     var activity = TextWindowActivity()
                     try keyboard.post(input) { last in
                         guard let keyboardActivity else { return }
                         activity.post(last: last, duration: keyboardActivity.duration, changed: changes?.takeChange(),
-                                      resolve: { self.keyboardTarget(recipient) }, report: { use in keyboardActivity.report(use.target, handle, use) })
+                                      resolve: {
+                                          guard let id = try? focus.focusedWindowID(recipient.pid),
+                                                ExternalInputMonitor.windowOwner(id) == recipient.pid else { return nil }
+                                          return ActivityTarget(process: recipient, windowID: id)
+                                      },
+                                      report: { use in keyboardActivity.report(use.target, handle, use) })
                     }
                     return .result(Self.actionResult)
                 }
@@ -653,7 +659,8 @@ actor AXWorker {
             guard let bounds = try ax().bounds(selected), bounds.width > 0, bounds.height > 0 else {
                 throw NativeFailure(code: "NATIVE_ERROR", message: "Element has no pointer bounds")
             }
-            let window = try WindowGeometry.resolve(owner: owner, windowID: id) { try ax().bounds(node) }
+            let access = ax()
+            let window = try WindowGeometry.resolve(owner: owner, windowID: id) { try access.bounds(node) }
             let point = WindowPoint(x: bounds.x + bounds.width / 2 - window.bounds.x, y: bounds.y + bounds.height / 2 - window.bounds.y)
             let route = WindowRoute(owner: owner, windowID: window.windowID, bounds: window.bounds)
             try WindowPointerInput.validate(point, in: route)
@@ -720,8 +727,9 @@ actor AXWorker {
             throw NativeFailure(code: "HOVER_UNAVAILABLE", message: WindowPointerInput.hoverUnavailableMessage(
                 windowID: windowID, foundElement: element != nil, onCurrentSpace: WindowPointerInput.currentSpaceMembership(windowID)))
         }
+        let access = ax()
         return ResolvedOperation(pointer: pointer) {
-            try hover.apply(change, access: self.ax())
+            try hover.apply(change, access: access)
             return .result(Self.mouseMoveResult(route: "accessibility", pointerMoved: false))
         }
     }
@@ -797,8 +805,8 @@ actor AXWorker {
                 let point = try params.point()
                 try WindowPointerInput.validateScroll(in: route, at: point, deltaLinesX: Int32(dx), deltaLinesY: Int32(dy))
                 return ResolvedOperation(pointer: .point(route, point, .move), route: route) {
-                    try pointer.scroll(in: route, at: point, deltaLinesX: Int32(dx), deltaLinesY: Int32(dy),
-                                       posted: self.simulation == nil ? nil : pointerDown)
+                    try self.inputs().1.scroll(in: route, at: point, deltaLinesX: Int32(dx), deltaLinesY: Int32(dy),
+                                               posted: self.simulation == nil ? nil : pointerDown)
                     return .result(Self.actionResult)
                 }
             }

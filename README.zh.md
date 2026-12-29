@@ -44,6 +44,25 @@ pnpm dsh web
 
 `pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
 
+### 同步默认插件与壁纸素材
+
+本仓库在 `web` profile 模板中默认启用了 `dshmarket` 与 `dsh-plugin-wallpaper-engine`，并在 `wallpaper-assets/` 中保存了壁纸素材与默认配置。在其他机器拉取代码后运行：
+
+```sh
+git pull
+pnpm install
+pnpm run init
+pnpm run build
+```
+
+`pnpm run init` 会将 `wallpaper-assets/` 下的 `uploads`、`mascot`、`fontsets`、`config.json` 拷贝到 `~/.dsh-wallpaper-engine/`（不包含 `secret`、缓存与缩略图）。
+
+如果该机器此前已经启动过 `dsh web`（已存在旧的 `~/.dsh/profiles/web/package.json`），新模板不会自动覆盖它；可删除旧文件让其重建，或手动执行一次：
+
+```sh
+pnpm dsh plugin --profile web add dshmarket@^1.89.1 dsh-plugin-wallpaper-engine@1.5.6
+```
+
 ## 社区与支持
 
 - 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。

@@ -814,6 +814,12 @@ importers:
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
+      dsh-plugin-wallpaper-engine:
+        specifier: 1.5.6
+        version: 1.5.6(@deepseek-ai/cordis@vendor+cordis)(@deepseek-ai/dsh-host-webserver@packages+host+webserver)(react@19.3.1)
+      dshmarket:
+        specifier: ^1.89.1
+        version: 1.89.1(@deepseek-ai/cordis@vendor+cordis)(@deepseek-ai/dsh-settings@packages+settings+settings)(@deepseek-ai/schemastery@vendor+schemastery)
       execa:
         specifier: ^10.0.1
         version: 10.0.1
@@ -28958,6 +28964,12 @@ packages:
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
 
+  '@types/dom-mediacapture-transform@0.1.12':
+    resolution: {integrity: sha512-d7/QsLRwF864A5mgIM/YrfiglHoYn7zgCcAoJgW404r+2DwnNr7EBbLnCWpmOMgH8y0te73L1AV6H1bmauaWFw==}
+
+  '@types/dom-webcodecs@0.1.13':
+    resolution: {integrity: sha512-O5hkiFIcjjszPIYyUSyvScyvrBoV3NOEEZx/pMlsu44TKzWNkLVBBxnxJz42in5n3QIolYOcBYFCPZZ0h8SkwQ==}
+
   '@types/esrecurse@4.3.1':
     resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
 
@@ -30486,6 +30498,95 @@ packages:
     resolution: {integrity: sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==}
     engines: {node: '>=12'}
 
+  dsh-plugin-wallpaper-engine-about-notice@1.5.6:
+    resolution: {integrity: sha512-d5VAi/wr+x6qGdJRkDMqjJyheZcb/B39oqaXYxE9Zr7fZbvN7H8Qw6P6YmOTV0pkBTQ1WtN7aODUxoFOxUomyg==}
+    peerDependencies:
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dsh-plugin-wallpaper-engine-composer-mascots@1.5.6:
+    resolution: {integrity: sha512-rSwufBRjoYNgaowjdK1gSNWXtiXDcYEFPN+VHoqBRNRu4rJAPiPJ4Gl5qeZi7DQnSzaM9xu/2pWWhNdJhKBOEg==}
+    peerDependencies:
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dsh-plugin-wallpaper-engine-fonts@1.5.6:
+    resolution: {integrity: sha512-Cw3K0EStejt6SC9EFqOtHFiZg7zeUqkOinXy8xHfonrRN/GE6T9bJS4BXKpxC3wy5YL1v5e+hQFEVqU406cT5w==}
+    peerDependencies:
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dsh-plugin-wallpaper-engine-fx@1.5.6:
+    resolution: {integrity: sha512-S68Bapm/LC1sdsOimJfAywsp7OGvmNgDbiNHaXmQTrwswpcpJgTG2ozgFLybGCjOGZG7I8Pci7Nak9Hk/lENZw==}
+
+  dsh-plugin-wallpaper-engine-glass@1.5.6:
+    resolution: {integrity: sha512-wTYfbAyy7h6GQNhHf7bbA8IE7TkfteZL7ITjcuv98jF/wcn/BIMPTPL2Vwzz5TNrqe++kXIihIgouux+qEJSRQ==}
+    peerDependencies:
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dsh-plugin-wallpaper-engine-mascot-avatar@1.5.6:
+    resolution: {integrity: sha512-lQ9ka/VwuCYfkhFjkdq+UWKltoqED/iVhKhda3MuAlIrs8Nvdr9E5T7MgZGk1+gTbRFiOeZMuzPiJhtOOd80AA==}
+    peerDependencies:
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dsh-plugin-wallpaper-engine-media-bridge@1.5.6:
+    resolution: {integrity: sha512-Fd0SrGNe+1kB44XeRRIEjQFSN6FfdU3ArvA0BgPeJdrJjsEqPUC2qsC2UeILwYnCjFdA/DUHEEw9Wv3EQUa3vg==}
+    peerDependencies:
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dsh-plugin-wallpaper-engine-parallax@1.5.6:
+    resolution: {integrity: sha512-VFaYj8M/NS8kFMWVeutIqDmVU1D2bt4v1Y7t1eCT3FrFXcEiNxpNLz10Kjug2PE1BK5QltwVpUd4sDp+vJRuoQ==}
+
+  dsh-plugin-wallpaper-engine-seasonal@1.5.6:
+    resolution: {integrity: sha512-P30JXReVZRzsUillVLiNNDN8RHz5j5yQp+dI6uSTB5DT6tLsKe26uO4aQ3oh5AEyP5p2Tqu6PoYFPlxASvugug==}
+    peerDependencies:
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dsh-plugin-wallpaper-engine@1.5.6:
+    resolution: {integrity: sha512-j1Q8ClmzmQmv2ujVpZWeyBUqk0miQ3FndABjJvM/kzEcNLJAWkUr6rce8Mot5d74i7buXU+FJnamr8JxWaZBnw==}
+    engines: {dsh: ^0.1.0-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-alpha.1, node: '>=22.12.0'}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.4 || ^4.2.2-alpha.3
+      '@deepseek-ai/dsh-client-ui-slots': '>=0.1.5-rc.1'
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.5-rc.1'
+      react: ^18.2.0 || ^19.3.1
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-client-ui-slots':
+        optional: true
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+
+  dshmarket@1.89.1:
+    resolution: {integrity: sha512-efmz6cWHluuTTLvE3F5PlRl0/SJTeWEFvycHC2zUiOzjvkReXmHOiVcpxFfq2y8lbXWSH8nh37R8UlFuQMgPPQ==}
+    engines: {dsh: '>=0.1.0-rc.7'}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1
+      '@deepseek-ai/dsh-settings': ^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.2.3-alpha.1 || ^0.3.0-alpha.1 || ^0.4.0-alpha.1
+      '@deepseek-ai/schemastery': ^3.18.1
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-settings':
+        optional: true
+      '@deepseek-ai/schemastery':
+        optional: true
+
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
@@ -31891,6 +31992,9 @@ packages:
   media-typer@1.1.1:
     resolution: {integrity: sha512-yz3xRaG20c6/BOzvYoDaGtPmGscs7YivItZEEqe6GbwNfHuxu9YNmvnEkMzKldAGY4/80pRcQRZSEnhquk9XuQ==}
     engines: {node: '>= 0.8'}
+
+  mediabunny@1.66.8:
+    resolution: {integrity: sha512-/1FZuI/nWLOxvDSNTyTh5dYaVenQvAzfBm3c+jkVCiaPeuR1rSoEKS5plM8l8cJxp2TLD3BhNNtYVp4lHkh4Og==}
 
   merge-descriptors@2.0.0:
     resolution: {integrity: sha512-Snk314V5ayFLhp3fkUREub6WtjBfPdCPY1Ln8/8munuLuiYhsABgBVWsozAG+MWMbVEvcdcpbi9R7ww22l9Q3g==}
@@ -33804,6 +33908,9 @@ packages:
     resolution: {integrity: sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==}
     engines: {node: '>=20'}
 
+  webwallgl@3.5.1:
+    resolution: {integrity: sha512-NLhS62H3K65mLMFXibVVeDw9Q99i17N2jpXJjT9o0yNuUEGi29v0REOfhy+SyER1hUkCb/hK74VdcPyXPdqwoA==}
+
   whatwg-encoding@2.0.0:
     resolution: {integrity: sha512-p41ogyeMUrw3jWclHWTQg1k05DSVXPLcVxRTYsXUk+ZooOCZLcoYgPZ/HL/D/N+uQPOtcp1me1WhBEaX02mhWg==}
     engines: {node: '>=12'}
@@ -33891,6 +33998,10 @@ packages:
   wsl-utils@1.0.0:
     resolution: {integrity: sha512-Hl0ZOAs672vg+06kfujwRhoS6/jehvULrlFkuF2dRu6pHgA8U06h3xqNIqNNU1LTXPcedxByAR4GS6pwQK0mgA==}
     engines: {node: '>=20'}
+
+  x11@4.4.1:
+    resolution: {integrity: sha512-hRPRtSqZp7iKJMKzxr8ip+G3D83vexHtoJz5rjyKsMhYQn0f7YPd6EV/P/rXLeo0tKJ/DAL3s7/gT/Jyzk0G6A==}
+    engines: {node: '>=18'}
 
   xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz:
     resolution: {integrity: sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==, tarball: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz}
@@ -36983,6 +37094,12 @@ snapshots:
 
   '@types/deep-eql@4.0.2': {}
 
+  '@types/dom-mediacapture-transform@0.1.12':
+    dependencies:
+      '@types/dom-webcodecs': 0.1.13
+
+  '@types/dom-webcodecs@0.1.13': {}
+
   '@types/esrecurse@4.3.1': {}
 
   '@types/estree@1.0.9': {}
@@ -38541,6 +38658,65 @@ snapshots:
       dotenv: 16.6.1
 
   dotenv@16.6.1: {}
+
+  dsh-plugin-wallpaper-engine-about-notice@1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver):
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dsh-plugin-wallpaper-engine-composer-mascots@1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver):
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dsh-plugin-wallpaper-engine-fonts@1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver):
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dsh-plugin-wallpaper-engine-fx@1.5.6: {}
+
+  dsh-plugin-wallpaper-engine-glass@1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver):
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dsh-plugin-wallpaper-engine-mascot-avatar@1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver):
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dsh-plugin-wallpaper-engine-media-bridge@1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver):
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dsh-plugin-wallpaper-engine-parallax@1.5.6: {}
+
+  dsh-plugin-wallpaper-engine-seasonal@1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver):
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dsh-plugin-wallpaper-engine@1.5.6(@deepseek-ai/cordis@vendor+cordis)(@deepseek-ai/dsh-host-webserver@packages+host+webserver)(react@19.3.1):
+    dependencies:
+      '@deepseek-ai/cordis': link:vendor/cordis
+      dsh-plugin-wallpaper-engine-about-notice: 1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver)
+      dsh-plugin-wallpaper-engine-composer-mascots: 1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver)
+      dsh-plugin-wallpaper-engine-fonts: 1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver)
+      dsh-plugin-wallpaper-engine-fx: 1.5.6
+      dsh-plugin-wallpaper-engine-glass: 1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver)
+      dsh-plugin-wallpaper-engine-mascot-avatar: 1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver)
+      dsh-plugin-wallpaper-engine-media-bridge: 1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver)
+      dsh-plugin-wallpaper-engine-parallax: 1.5.6
+      dsh-plugin-wallpaper-engine-seasonal: 1.5.6(@deepseek-ai/dsh-host-webserver@packages+host+webserver)
+      react: 19.3.1
+      webwallgl: 3.5.1
+      x11: 4.4.1
+    optionalDependencies:
+      '@deepseek-ai/dsh-host-webserver': link:packages/host/webserver
+
+  dshmarket@1.89.1(@deepseek-ai/cordis@vendor+cordis)(@deepseek-ai/dsh-settings@packages+settings+settings)(@deepseek-ai/schemastery@vendor+schemastery):
+    dependencies:
+      '@deepseek-ai/cordis': link:vendor/cordis
+      js-yaml: 4.3.2
+      undici: 7.30.2
+    optionalDependencies:
+      '@deepseek-ai/dsh-settings': link:packages/settings/settings
+      '@deepseek-ai/schemastery': link:vendor/schemastery
 
   dts-resolver@3.0.0(oxc-resolver@11.20.0):
     optionalDependencies:
@@ -40266,6 +40442,11 @@ snapshots:
   mdn-data@2.27.1: {}
 
   media-typer@1.1.1: {}
+
+  mediabunny@1.66.8:
+    dependencies:
+      '@types/dom-mediacapture-transform': 0.1.12
+      '@types/dom-webcodecs': 0.1.13
 
   merge-descriptors@2.0.0: {}
 
@@ -42389,6 +42570,10 @@ snapshots:
 
   webidl-conversions@8.0.1: {}
 
+  webwallgl@3.5.1:
+    dependencies:
+      mediabunny: 1.66.8
+
   whatwg-encoding@2.0.0:
     dependencies:
       iconv-lite: 0.6.3
@@ -42453,6 +42638,8 @@ snapshots:
     dependencies:
       is-wsl: 3.1.1
       powershell-utils: 0.1.0
+
+  x11@4.4.1: {}
 
   xlsx@https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz: {}
 
