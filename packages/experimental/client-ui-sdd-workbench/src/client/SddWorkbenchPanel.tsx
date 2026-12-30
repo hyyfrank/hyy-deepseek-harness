@@ -1,6 +1,13 @@
 /** Main left-sidebar panel for browsing `mai-specs/` Features and specifications. */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
+import {
+  IconPanelLeftOutlineRegular,
+  IconSlidersTwoOutlineRegular,
+  Menu,
+  Tooltip,
+  type MenuItem,
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from './locales.ts'
@@ -99,6 +106,8 @@ export function SddWorkbenchPanel({
 
   const [query, setQuery] = useState('')
   const [groupFilter, setGroupFilter] = useState<GroupFilter>('all')
+  const [isListCollapsed, setIsListCollapsed] = useState(false)
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false)
   const [selectedDir, setSelectedDir] = useState<string | null>(null)
   const [selectedDoc, setSelectedDoc] = useState<string | null>(null)
   const [docState, setDocState] = useState<
@@ -164,6 +173,19 @@ export function SddWorkbenchPanel({
       )
     })
   }, [allFeatures, groupFilter, query])
+
+  const compactFeatures = useMemo(
+    () => (groupFilter === 'all' ? allFeatures : allFeatures.filter(item => item.group === groupFilter)),
+    [allFeatures, groupFilter],
+  )
+
+  const filterMenuItems = useMemo<readonly MenuItem[]>(
+    () => (['all', 'planned', 'inProgress', 'done'] as const).map(filter => ({
+      id: filter,
+      label: t(`filter.${filter}`),
+    })),
+    [t],
+  )
 
   const activeFeature = useMemo(
     () => allFeatures.find(item => item.dirName === selectedDir) ?? filteredFeatures[0] ?? null,
@@ -264,64 +286,156 @@ export function SddWorkbenchPanel({
       )
     }
 
+    const toggleLabel = isListCollapsed
+      ? t('action.expandSidebar')
+      : t('action.collapseSidebar')
+
     return (
-      <div className={css.body}>
-        <aside className={css.listPane} aria-label={t('panel.title')}>
-          <input
-            type="search"
-            className={css.searchInput}
-            placeholder={t('search.placeholder')}
-            aria-label={t('search.placeholder')}
-            value={query}
-            onChange={event => setQuery(event.target.value)}
-          />
-          <div className={css.filters} role="group" aria-label={t('panel.title')}>
-            {(['all', 'planned', 'inProgress', 'done'] as const).map(filter => (
+      <div className={clsx(css.body, isListCollapsed && css.bodyCollapsed)}>
+        <aside
+          className={clsx(css.listPane, isListCollapsed && css.listPaneCollapsed)}
+          aria-label={t('panel.title')}
+          data-collapsed={isListCollapsed ? 'true' : 'false'}
+        >
+          <div className={css.listHeader}>
+            {!isListCollapsed && (
+              <input
+                type="search"
+                className={css.searchInput}
+                placeholder={t('search.placeholder')}
+                aria-label={t('search.placeholder')}
+                value={query}
+                onChange={event => setQuery(event.target.value)}
+              />
+            )}
+            <Tooltip label={toggleLabel} side="right" portal delayMs={400}>
               <button
-                key={filter}
                 type="button"
-                className={clsx(css.filterChip, groupFilter === filter && css.filterChipActive)}
-                aria-pressed={groupFilter === filter}
-                onClick={() => setGroupFilter(filter)}
+                className={css.collapseButton}
+                aria-label={toggleLabel}
+                aria-expanded={!isListCollapsed}
+                onClick={() => {
+                  setIsListCollapsed((prev) => {
+                    if (prev) setFilterMenuOpen(false)
+                    return !prev
+                  })
+                }}
               >
-                {t(`filter.${filter}`)}
+                <IconPanelLeftOutlineRegular size={16} />
               </button>
-            ))}
+            </Tooltip>
           </div>
 
-          <div className={css.featureList}>
-            {filteredFeatures.length === 0 ? (
-              <div className={css.emptyState}>
-                <p className={css.emptyTitle}>{t('empty.noMatch.title')}</p>
-                <p>{t('empty.noMatch.description')}</p>
-                <button
-                  type="button"
-                  className={css.button}
-                  onClick={() => { setQuery(''); setGroupFilter('all') }}
-                >
-                  {t('action.clearFilters')}
-                </button>
+          {isListCollapsed ? (
+            <>
+              <div className={css.compactFilterRow}>
+                <Menu
+                  open={filterMenuOpen}
+                  side="right"
+                  portal
+                  compact
+                  selectedId={groupFilter}
+                  items={filterMenuItems}
+                  onSelect={(id) => {
+                    if (id === 'all' || id === 'planned' || id === 'inProgress' || id === 'done') {
+                      setGroupFilter(id)
+                    }
+                    setFilterMenuOpen(false)
+                  }}
+                  onClose={() => setFilterMenuOpen(false)}
+                  anchor={(
+                    <Tooltip label={t('filter.label')} side="right" portal delayMs={400} disabled={filterMenuOpen}>
+                      <button
+                        type="button"
+                        className={clsx(css.collapseButton, groupFilter !== 'all' && css.filterIconButtonActive)}
+                        aria-label={t('filter.label')}
+                        aria-haspopup="menu"
+                        aria-expanded={filterMenuOpen}
+                        onClick={() => setFilterMenuOpen(prev => !prev)}
+                      >
+                        <IconSlidersTwoOutlineRegular size={16} />
+                      </button>
+                    </Tooltip>
+                  )}
+                />
               </div>
-            ) : filteredFeatures.map(item => (
-              <button
-                key={item.dirName}
-                type="button"
-                className={clsx(css.featureCard, activeFeature?.dirName === item.dirName && css.featureCardActive)}
-                aria-pressed={activeFeature?.dirName === item.dirName}
-                onClick={() => setSelectedDir(item.dirName)}
-              >
-                <div className={css.featureTop}>
-                  <span className={css.featureId}>{item.id}</span>
-                  <span className={css.featureTitle}>{item.title}</span>
-                </div>
-                <div className={css.badges}>
-                  <span className={css.badge}>{t(GROUP_LABEL_KEY[item.group])}</span>
-                  <span className={css.badge}>{item.profile}</span>
-                  <span className={css.badge}>{item.priority}</span>
-                </div>
-              </button>
-            ))}
-          </div>
+
+              <nav className={css.compactList} aria-label={t('panel.title')}>
+                {compactFeatures.map((item) => {
+                  const isActive = activeFeature?.dirName === item.dirName
+                  return (
+                    <Tooltip
+                      key={item.dirName}
+                      label={item.title}
+                      side="right"
+                      portal
+                      delayMs={150}
+                    >
+                      <button
+                        type="button"
+                        className={clsx(css.compactIdButton, isActive && css.compactIdButtonActive)}
+                        aria-label={`${item.id} ${item.title}`}
+                        aria-pressed={isActive}
+                        onClick={() => setSelectedDir(item.dirName)}
+                      >
+                        {item.id}
+                      </button>
+                    </Tooltip>
+                  )
+                })}
+              </nav>
+            </>
+          ) : (
+            <>
+              <div className={css.filters} role="group" aria-label={t('panel.title')}>
+                {(['all', 'planned', 'inProgress', 'done'] as const).map(filter => (
+                  <button
+                    key={filter}
+                    type="button"
+                    className={clsx(css.filterChip, groupFilter === filter && css.filterChipActive)}
+                    aria-pressed={groupFilter === filter}
+                    onClick={() => setGroupFilter(filter)}
+                  >
+                    {t(`filter.${filter}`)}
+                  </button>
+                ))}
+              </div>
+
+              <div className={css.featureList}>
+                {filteredFeatures.length === 0 ? (
+                  <div className={css.emptyState}>
+                    <p className={css.emptyTitle}>{t('empty.noMatch.title')}</p>
+                    <p>{t('empty.noMatch.description')}</p>
+                    <button
+                      type="button"
+                      className={css.button}
+                      onClick={() => { setQuery(''); setGroupFilter('all') }}
+                    >
+                      {t('action.clearFilters')}
+                    </button>
+                  </div>
+                ) : filteredFeatures.map(item => (
+                  <button
+                    key={item.dirName}
+                    type="button"
+                    className={clsx(css.featureCard, activeFeature?.dirName === item.dirName && css.featureCardActive)}
+                    aria-pressed={activeFeature?.dirName === item.dirName}
+                    onClick={() => setSelectedDir(item.dirName)}
+                  >
+                    <div className={css.featureTop}>
+                      <span className={css.featureId}>{item.id}</span>
+                      <span className={css.featureTitle}>{item.title}</span>
+                    </div>
+                    <div className={css.badges}>
+                      <span className={css.badge}>{t(GROUP_LABEL_KEY[item.group])}</span>
+                      <span className={css.badge}>{item.profile}</span>
+                      <span className={css.badge}>{item.priority}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </aside>
 
         <section className={css.detailPane}>

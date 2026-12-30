@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN" data-generated-by="my-render-design-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SDD 工作台左侧栏可折叠 · 技术方案审阅</title>
+  <link rel="stylesheet" href="../../_design/review-base.css">
+  <link rel="stylesheet" href="../../_design/project-theme.css">
+  <script defer src="../../_design/review-runtime.js"></script>
+</head>
+<body data-layout="editorial">
+  <header class="doc-topbar">
+    <div class="brand-id">
+      <span>DeepSeek Harness · 技术方案审阅</span>
+    </div>
+    <div class="topbar-right">
+      <nav class="doc-nav" data-toc aria-label="章节导航">
+        <a href="#sec-overview">架构与交互</a>
+        <a href="#sec-tokens">主题配色映射</a>
+        <a href="#sec-code">变更文件与核心代码</a>
+        <a href="#sec-summary">方案小结</a>
+      </nav>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <main id="main-content">
+      <section class="hero" aria-labelledby="doc-title">
+        <div>
+          <h1 id="doc-title">SDD 工作台左侧栏可折叠</h1>
+          <p class="hero-lead">展开态将折叠图标与搜索框合为一行；折叠后收窄为 56px 紧凑轨，顶部保留展开图标与状态筛选图标（点击右侧滑出菜单实时过滤），下方仅显示 999、998 等编号，悬停以共享 Tooltip 显示完整标题，并整体迁移至 DSH 左侧栏同源主题 Token。</p>
+        </div>
+        <figure class="hero-graphic">
+          <div class="svg-stage">
+            <svg viewBox="0 0 460 220" width="100%" role="img" aria-label="SDD Workbench 展开态与折叠态（含状态筛选菜单与标题提示）布局对比示意图">
+              <title>SDD Workbench 展开态与折叠态布局对比</title>
+              <!-- Expanded card -->
+              <rect x="8" y="16" width="196" height="184" rx="10" fill="var(--doc-surface)" stroke="var(--doc-border-strong)" stroke-width="1"/>
+              <rect x="8" y="16" width="76" height="184" rx="10" fill="var(--doc-surface-muted)" stroke="var(--doc-border)" stroke-width="1"/>
+              <rect x="14" y="24" width="46" height="16" rx="4" fill="var(--doc-surface)" stroke="var(--doc-border)"/>
+              <text x="19" y="35" font-size="8" fill="var(--doc-text-secondary)" font-family="var(--doc-font-sans)">搜索…</text>
+              <rect x="64" y="25" width="14" height="14" rx="3" fill="none" stroke="var(--doc-brand)" stroke-width="1.2"/>
+              <line x1="69" y1="25" x2="69" y2="39" stroke="var(--doc-brand)" stroke-width="1.2"/>
+              <rect x="14" y="46" width="64" height="10" rx="5" fill="var(--doc-brand-soft)"/>
+              <rect x="14" y="64" width="64" height="32" rx="6" fill="var(--doc-brand-soft)" stroke="var(--doc-brand)" stroke-width="0.8"/>
+              <text x="20" y="78" font-size="9" fill="var(--doc-text)" font-family="var(--doc-font-mono)">999</text>
+              <text x="20" y="90" font-size="8" fill="var(--doc-text-secondary)" font-family="var(--doc-font-sans)">SDD 工作台</text>
+              <rect x="14" y="102" width="64" height="32" rx="6" fill="var(--doc-surface)" stroke="var(--doc-border)"/>
+              <text x="20" y="116" font-size="9" fill="var(--doc-text)" font-family="var(--doc-font-mono)">998</text>
+              <text x="20" y="128" font-size="8" fill="var(--doc-text-secondary)" font-family="var(--doc-font-sans)">左侧栏折叠</text>
+              <text x="96" y="40" font-size="10" fill="var(--doc-text)" font-family="var(--doc-font-sans)">右侧文档详情区</text>
+              <line x1="96" y1="52" x2="188" y2="52" stroke="var(--doc-border)" stroke-width="1"/>
+              <rect x="96" y="64" width="90" height="8" rx="3" fill="var(--doc-surface-muted)"/>
+              <rect x="96" y="80" width="76" height="8" rx="3" fill="var(--doc-surface-muted)"/>
+              <rect x="96" y="96" width="84" height="8" rx="3" fill="var(--doc-surface-muted)"/>
+
+              <!-- Arrow -->
+              <line x1="212" y1="108" x2="244" y2="108" stroke="var(--doc-brand)" stroke-width="1.6"/>
+              <polyline points="238,103 245,108 238,113" fill="none" stroke="var(--doc-brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Collapsed card -->
+              <rect x="254" y="16" width="198" height="184" rx="10" fill="var(--doc-surface)" stroke="var(--doc-border-strong)" stroke-width="1"/>
+              <rect x="254" y="16" width="38" height="184" rx="10" fill="var(--doc-surface-muted)" stroke="var(--doc-border)" stroke-width="1"/>
+              <!-- Toggle icon -->
+              <rect x="266" y="24" width="14" height="14" rx="3" fill="none" stroke="var(--doc-brand)" stroke-width="1.2"/>
+              <line x1="271" y1="24" x2="271" y2="38" stroke="var(--doc-brand)" stroke-width="1.2"/>
+              <!-- Filter icon -->
+              <rect x="263" y="44" width="20" height="18" rx="4" fill="var(--doc-brand-soft)"/>
+              <line x1="267" y1="50" x2="279" y2="50" stroke="var(--doc-brand)" stroke-width="1.2"/>
+              <line x1="267" y1="56" x2="279" y2="56" stroke="var(--doc-brand)" stroke-width="1.2"/>
+              <!-- Right filter menu -->
+              <rect x="298" y="40" width="66" height="46" rx="6" fill="var(--doc-surface)" stroke="var(--doc-border-strong)" stroke-width="1"/>
+              <text x="305" y="53" font-size="8.5" fill="var(--doc-text-secondary)" font-family="var(--doc-font-sans)">全部 / 规划中</text>
+              <text x="305" y="66" font-size="8.5" fill="var(--doc-brand)" font-family="var(--doc-font-sans)">✓ 进行中</text>
+              <text x="305" y="79" font-size="8.5" fill="var(--doc-text-secondary)" font-family="var(--doc-font-sans)">已完成</text>
+              <!-- ID buttons -->
+              <rect x="260" y="72" width="26" height="24" rx="6" fill="var(--doc-brand-soft)" stroke="var(--doc-brand)" stroke-width="0.8"/>
+              <text x="273" y="88" text-anchor="middle" font-size="9.5" fill="var(--doc-text)" font-family="var(--doc-font-mono)">999</text>
+              <rect x="260" y="102" width="26" height="24" rx="6" fill="var(--doc-surface)" stroke="var(--doc-border)"/>
+              <text x="273" y="118" text-anchor="middle" font-size="9.5" fill="var(--doc-text-secondary)" font-family="var(--doc-font-mono)">998</text>
+              <!-- Tooltip bubble -->
+              <rect x="298" y="101" width="114" height="24" rx="6" fill="var(--doc-text)"/>
+              <text x="307" y="117" font-size="9.5" fill="var(--doc-bg)" font-family="var(--doc-font-sans)">SDD 工作台左侧栏可折叠</text>
+              <!-- Wider detail area -->
+              <rect x="306" y="140" width="132" height="8" rx="3" fill="var(--doc-surface-muted)"/>
+              <rect x="306" y="156" width="118" height="8" rx="3" fill="var(--doc-surface-muted)"/>
+              <rect x="306" y="172" width="126" height="8" rx="3" fill="var(--doc-surface-muted)"/>
+            </svg>
+          </div>
+          <figcaption>展开态搜索与折叠同行；折叠态 56px 轨内置展开图标、右侧滑出状态筛选菜单与编号 Tooltip 预览</figcaption>
+        </figure>
+      </section>
+
+      <div class="sections-flow">
+        <section id="sec-overview">
+          <h2><span data-icon="architecture" aria-hidden="true"></span>架构与交互流程</h2>
+          <p>本次改动完全收敛在 <code>packages/experimental/client-ui-sdd-workbench</code> 客户端包内，不触碰 Host、<code>ui-sidebar</code> 或 <code>ui-theme</code>：</p>
+          <ul>
+            <li><strong>复用状态流</strong>：折叠态状态菜单与展开态筛选芯片共用 <code>groupFilter</code>；点击编号直接调用既有 <code>setSelectedDir(item.dirName)</code>，沿用 <code>AbortController</code> 竞态保护。</li>
+            <li><strong>复用共享原语</strong>：从 <code>@deepseek-ai/dsh-client-ui-primitives/client</code> 引入 <code>IconPanelLeftOutlineRegular</code>、<code>IconSlidersTwoOutlineRegular</code>、<code>Menu</code>（<code>side="right"</code>、`portal`、`compact`）与 <code>Tooltip</code>（<code>side="right"</code>、`portal`）。</li>
+            <li><strong>对齐主侧栏轨宽</strong>：折叠态采用 <code>56px</code> 轨宽（10px 内边距 + 36px 居中按钮），展开态搜索框与折叠按钮同行对齐。</li>
+          </ul>
+          <figure class="diagram-card" data-diagram>
+            <div class="diagram-output" tabindex="0" hidden></div>
+            <figcaption>折叠切换、右侧状态筛选菜单、悬停标题预览与右侧联动刷新链路</figcaption>
+            <details>
+              <summary>查看图源</summary>
+              <pre data-mermaid>flowchart LR
+  accTitle: SDD Workbench 左侧栏折叠与筛选交互流
+  Toggle["折叠/展开按钮 IconPanelLeftOutlineRegular"] --&gt;|"isListCollapsed = !prev"| Layout["grid-template-columns"]
+  Layout --&gt;|"false: 280px 1fr"| Expanded["展开态: 搜索+折叠同行 + 分组筛选 + Feature 卡片"]
+  Layout --&gt;|"true: 56px 1fr"| Collapsed["折叠态: 展开按钮 + 筛选图标 + 编号轨 999 / 998"]
+  Collapsed --&gt;|"点击筛选图标"| FilterMenu["Menu side=right portal 选择 all/planned/inProgress/done"]
+  FilterMenu --&gt;|"setGroupFilter"| CompactList["compactFeatures 实时过滤（与展开态同步）"]
+  CompactList --&gt;|"hover / focus"| Tip["Tooltip side=right portal 显示完整 title"]
+  CompactList --&gt;|"click"| Select["setSelectedDir(item.dirName)"]
+  Expanded --&gt;|"click"| Select
+  Select --&gt; Detail["右侧 detailPane 同步切换元信息与 Markdown"]</pre>
+            </details>
+          </figure>
+        </section>
+
+        <section id="sec-tokens">
+          <h2><span data-icon="module" aria-hidden="true"></span>主题配色映射（对齐 DSH 左侧栏）</h2>
+          <p>移除 <code>SddWorkbenchPanel.module.css</code> 中未定义的 <code>--dsh-color-*</code> 与硬编码色值，统一使用 <code>ui-theme</code> 语义 Token，自动适配浅色与深色主题：</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>视觉角色</th>
+                  <th>旧写法</th>
+                  <th>新写法（DSH ui-theme）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>左侧栏背景（展开 / 折叠）</td>
+                  <td>跟随 <code>#ffffff</code></td>
+                  <td><code>var(--dsw-specific-sidebar-fill)</code></td>
+                </tr>
+                <tr>
+                  <td>主容器 / 顶栏 / 右侧详情背景</td>
+                  <td><code>--dsh-color-bg-primary</code></td>
+                  <td><code>var(--dsw-alias-bg-base)</code></td>
+                </tr>
+                <tr>
+                  <td>主 / 次 / 弱文字</td>
+                  <td><code>--dsh-color-text-*</code></td>
+                  <td><code>var(--dsw-alias-label-primary / secondary / tertiary)</code></td>
+                </tr>
+                <tr>
+                  <td>悬停 / 选中态背景</td>
+                  <td><code>--dsh-color-bg-secondary / hover</code></td>
+                  <td><code>var(--dsw-alias-interactive-bg-hover / active)</code></td>
+                </tr>
+                <tr>
+                  <td>通过 / 失败状态徽章</td>
+                  <td><code>#16a34a</code> / <code>#dc2626</code></td>
+                  <td><code>--dsw-alias-state-success/error-primary</code> + <code>--dsw-alias-code-diff-added/deleted</code></td>
+                </tr>
+                <tr>
+                  <td>分隔线与中性边框</td>
+                  <td><code>1px solid rgba(...)</code></td>
+                  <td><code>0.5px solid var(--dsw-alias-border-l2)</code></td>
+                </tr>
+                <tr>
+                  <td>左侧栏滚动条</td>
+                  <td>浏览器默认</td>
+                  <td><code>--dsw-alias-scrollbar-bg-l2 / hover-l2</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-code">
+          <h2><span data-icon="code" aria-hidden="true"></span>变更文件与核心代码</h2>
+          <pre><code class="language-diff">! packages/experimental/client-ui-sdd-workbench/package.json                          # devDependencies 增加 @deepseek-ai/dsh-client-ui-primitives
+! packages/experimental/client-ui-sdd-workbench/src/client/locales.ts                 # 新增折叠/展开与状态筛选按钮中英文文案
+! packages/experimental/client-ui-sdd-workbench/src/client/SddWorkbenchPanel.tsx      # 搜索+折叠同行、折叠态状态筛选 Menu 与 56px 编号轨 + Tooltip
+! packages/experimental/client-ui-sdd-workbench/src/client/SddWorkbenchPanel.module.css # 迁移至 --dsw-* 主题 Token、0.5px 边框、corner-shape 与折叠态样式
+! packages/experimental/client-ui-sdd-workbench/tests/panel.client.spec.tsx           # 补充折叠/展开、筛选同步、空筛选与右侧联动单测</code></pre>
+        </section>
+
+        <section id="sec-summary">
+          <h2><span data-icon="summary" aria-hidden="true"></span>方案小结与已确认取舍</h2>
+          <p>本方案仅改动 <code>client-ui-sdd-workbench</code> 单包 5 个文件，复用 DSH 原生 <code>Menu</code>、<code>Tooltip</code>、线性图标与 <code>--dsw-specific-sidebar-fill</code> 主题配色，与 DSH 主侧边栏视觉及交互规范完全统一。</p>
+          <ul>
+            <li><strong>已确认 1（折叠态过滤语义）</strong>：折叠态由显式可见的状态筛选菜单按 <code>groupFilter</code> 过滤并与展开态双向同步，不受隐藏搜索词影响。</li>
+            <li><strong>已确认 2（状态持久化）</strong>：MVP 使用组件内 <code>useState(false)</code>（默认展开），不写 <code>localStorage</code>。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

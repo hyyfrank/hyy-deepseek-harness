@@ -212,4 +212,131 @@ describe('SddWorkbenchPanel', () => {
       expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
     })
   })
+
+  it('collapses left list to ID rail, shows title on hover/focus, and switches detail pane on click', async () => {
+    const dirs: Record<string, readonly WorkspaceEntry[]> = {
+      '/repo/mai-specs': [
+        { name: 'ROADMAP.md', type: 'file' },
+        { name: '999-sdd-workbench', type: 'directory' },
+        { name: '998-sidebar-collapse', type: 'directory' },
+      ],
+      '/repo/mai-specs/999-sdd-workbench': [{ name: 'BRIEF.md', type: 'file' }],
+      '/repo/mai-specs/998-sidebar-collapse': [{ name: 'BRIEF.md', type: 'file' }],
+    }
+
+    const files: Record<string, string> = {
+      '/repo/mai-specs/ROADMAP.md': [
+        '## 规划中',
+        '| 需求 | 标题 | 规格 | 优先级 | 说明 |',
+        '|---|---|---|---|---|',
+        '| 999 | SDD Workbench | standard | P1 | Plugin |',
+        '## 进行中',
+        '| 需求 | 标题 | 规格 | 优先级 | 说明 |',
+        '|---|---|---|---|---|',
+        '| 998 | Collapsible Sidebar | simple | P1 | Collapse |',
+      ].join('\n'),
+      '/repo/mai-specs/999-sdd-workbench/BRIEF.md': '# Brief 999 content',
+      '/repo/mai-specs/998-sidebar-collapse/BRIEF.md': '# Brief 998 content',
+    }
+
+    const reader: WorkspaceFileReader = {
+      listDirectory: vi.fn(async path => dirs[path] ?? null),
+      readText: vi.fn(async path => files[path] ?? null),
+    }
+
+    const originalResizeObserver = globalThis.ResizeObserver
+    if (typeof globalThis.ResizeObserver === 'undefined') {
+      class ResizeObserverStub implements ResizeObserver {
+        observe(): void {}
+        unobserve(): void {}
+        disconnect(): void {}
+      }
+      globalThis.ResizeObserver = ResizeObserverStub
+    }
+
+    try {
+      const { container } = render(
+        <SddWorkbenchPanel
+          createReader={() => reader}
+          getLanguage={() => 'en'}
+          t={t as never}
+          useSessions={makeUseSessions('/repo') as never}
+        />,
+      )
+
+      await waitFor(() => {
+        expect(screen.getByText('Brief 999 content')).toBeTruthy()
+      })
+
+      // Enter a search filter before collapsing; collapsed rail must still show all feature IDs.
+      fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'SDD' } })
+      expect(screen.queryByText('Collapsible Sidebar')).toBeNull()
+
+      const collapseBtn = screen.getByRole('button', { name: 'Collapse feature list' })
+      expect(collapseBtn.getAttribute('aria-expanded')).toBe('true')
+      fireEvent.click(collapseBtn)
+
+      const aside = container.querySelector('aside[data-collapsed="true"]')
+      expect(aside).toBeTruthy()
+      expect(screen.queryByRole('searchbox')).toBeNull()
+
+      const expandBtn = screen.getByRole('button', { name: 'Expand feature list' })
+      expect(expandBtn.getAttribute('aria-expanded')).toBe('false')
+
+      // Collapsed rail shows only IDs as button text, with full title in aria-label and Tooltip.
+      const id999Btn = screen.getByRole('button', { name: '999 SDD Workbench' })
+      const id998Btn = screen.getByRole('button', { name: '998 Collapsible Sidebar' })
+      expect(id999Btn.textContent).toBe('999')
+      expect(id998Btn.textContent).toBe('998')
+      expect(id999Btn.getAttribute('aria-pressed')).toBe('true')
+      expect(id998Btn.getAttribute('aria-pressed')).toBe('false')
+
+      // Keyboard focus opens the Tooltip with the full title.
+      fireEvent.focus(id998Btn)
+      await waitFor(() => {
+        expect(screen.getByRole('tooltip').textContent).toBe('Collapsible Sidebar')
+      })
+
+      // Clicking 998 switches active state and loads 998 document in the right pane.
+      fireEvent.click(id998Btn)
+      await waitFor(() => {
+        expect(screen.getByText('Brief 998 content')).toBeTruthy()
+      })
+      expect(id998Btn.getAttribute('aria-pressed')).toBe('true')
+      expect(id999Btn.getAttribute('aria-pressed')).toBe('false')
+
+      // Collapsed filter icon opens status menu on the right and filters the ID rail.
+      const filterBtn = screen.getByRole('button', { name: 'Filter by status' })
+      expect(filterBtn.getAttribute('aria-expanded')).toBe('false')
+      fireEvent.click(filterBtn)
+      expect(filterBtn.getAttribute('aria-expanded')).toBe('true')
+
+      fireEvent.click(screen.getByRole('menuitem', { name: 'In progress' }))
+      expect(screen.queryByRole('button', { name: '999 SDD Workbench' })).toBeNull()
+      expect(screen.getByRole('button', { name: '998 Collapsible Sidebar' })).toBeTruthy()
+
+      // Selecting a status with no features shows an empty rail while keeping the filter button usable.
+      fireEvent.click(filterBtn)
+      fireEvent.click(screen.getByRole('menuitem', { name: 'Done' }))
+      expect(screen.queryByRole('button', { name: '999 SDD Workbench' })).toBeNull()
+      expect(screen.queryByRole('button', { name: '998 Collapsible Sidebar' })).toBeNull()
+
+      // Expanding syncs the selected filter chip and closes any open filter menu.
+      fireEvent.click(filterBtn)
+      expect(filterBtn.getAttribute('aria-expanded')).toBe('true')
+      fireEvent.click(expandBtn)
+      expect(container.querySelector('aside[data-collapsed="false"]')).toBeTruthy()
+      expect(screen.queryByRole('menuitem', { name: 'Done' })).toBeNull()
+      expect(screen.getByRole('button', { name: 'Done' }).getAttribute('aria-pressed')).toBe('true')
+      expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('SDD')
+
+      // Switching filter in expanded mode syncs back to the collapsed rail.
+      fireEvent.click(screen.getByRole('button', { name: 'All' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Collapse feature list' }))
+      expect(screen.getByRole('button', { name: '999 SDD Workbench' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: '998 Collapsible Sidebar' })).toBeTruthy()
+    } finally {
+      globalThis.ResizeObserver = originalResizeObserver
+    }
+  })
 })
