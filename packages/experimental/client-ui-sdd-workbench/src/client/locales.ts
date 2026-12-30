@@ -93,3 +93,7 @@ export const zh = {
 } as const satisfies Record<SddWorkbenchKey, string>
 
 export const NS = 'sddWorkbench'
+
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+  interface LocaleNamespaceMap { sddWorkbench: SddWorkbenchKey }
+}

@@ -182,7 +182,7 @@ describe('SddWorkbenchPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Copy next-stage prompt' }))
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledTimes(1)
-      expect(writeText.mock.calls[0][0]).toContain('my-create-design')
+      expect(writeText.mock.calls[0]?.[0]).toContain('my-create-design')
     })
 
     // Search filter

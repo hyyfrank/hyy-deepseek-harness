@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import clsx from 'clsx'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from './locales.ts'
 import { MarkdownView } from './MarkdownView.tsx'
 import { buildNextStagePrompt } from './nextStage.ts'
 import { readFeatureDocument, scanMaiSpecs } from './scanner.ts'

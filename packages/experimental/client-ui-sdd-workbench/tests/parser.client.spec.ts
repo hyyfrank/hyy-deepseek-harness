@@ -154,6 +154,8 @@ describe('scanMaiSpecs and readFeatureDocument', () => {
     expect(result.kind).toBe('ready')
     expect(result.features).toHaveLength(1)
     const item = result.features[0]
+    expect(item).toBeDefined()
+    if (!item) return
     expect(item.id).toBe('999')
     expect(item.title).toBe('SDD 工作台')
     expect(item.group).toBe('inProgress')

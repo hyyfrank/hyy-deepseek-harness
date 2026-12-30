@@ -10,13 +10,9 @@ import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { en, NS, zh, type SddWorkbenchKey } from './locales.ts'
+import { en, NS, zh } from './locales.ts'
 import { SddWorkbenchIcon, SddWorkbenchPanel, type SddWorkbenchInjected } from './SddWorkbenchPanel.tsx'
 import type { WorkspaceFileReader } from './types.ts'
-
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
-  interface LocaleNamespaceMap { sddWorkbench: SddWorkbenchKey }
-}
 
 const PANEL_ID = 'sdd-workbench'
 
